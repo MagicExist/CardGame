@@ -14,9 +14,9 @@ export const DeckSeeder = {
 
 function shuffle<T>(arr:T[]): T[]{
     const copy = [...arr]
-    for(let i = copy.length;i>0;i--){
+    for(let i = copy.length-1;i>0;i--){
         const shufflePosition = Math.floor(Math.random() * (i+1));
-        [copy[i],copy[shufflePosition] = copy[shufflePosition], copy[i]]
+        [copy[i],copy[shufflePosition]] = [copy[shufflePosition], copy[i]]
     }
     return copy
 }
